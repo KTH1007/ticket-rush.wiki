@@ -12,7 +12,7 @@ docker compose --profile observability up -d   # Prometheus, Grafana까지
 docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   # 앱 2대 + nginx
 ```
 
-- **Flyway는 전용 컨테이너가 실행한다.** 앱은 `flyway.enabled: false`다. 앱 2대가 동시에 기동해도 같은 스키마에 마이그레이션이 겹치지 않게 하려는 것이다. 그래서 앱 jar만 빈 DB에 띄우면 `Schema validation: missing table`로 기동에 실패한다(마이그레이션 문제로 오해하기 쉽다).
+- **Flyway는 전용 컨테이너가 실행한다.** 앱은 `flyway.enabled: false`다. 앱 2대가 동시에 기동해도 같은 스키마에 마이그레이션이 겹치지 않게 하려는 것이다. 그래서 앱 jar만 빈 DB에 띄우면 `Schema validation: missing table`로 기동에 실패한다(마이그레이션이 아직 실행되지 않았다는 뜻이다).
 - PG 구현은 `ticket-rush.payment.gateway`(`fake` 또는 `toss`)로 명시한다. 값이 없으면 기동이 실패해, 설정을 빠뜨린 배포가 오류 없이 가짜 PG로 기동되지 않는다. 가짜 PG는 local, docker, test 프로필에서만 켜진다.
 - 부하 측정 중에는 observability만 켠다. UI가 CPU를 나눠 쓰면 측정이 왜곡된다.
 
@@ -63,7 +63,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 
 Redis는 단일 노드라 내려가 있는 동안 줄서기, 순번 조회, 홀드가 503이다([설계 결정 5](Design-Decisions#5-redis는-단일-노드다)).
 
-운영하며 알아 둘 것:
+운영 시 주의할 점:
 - 큰 키는 `DEL`이 아니라 `UNLINK`로 지운다. 50만 멤버 ZSET의 `DEL`은 약 28ms 동안 서버 전체를 멈추고 `UNLINK`는 약 0.3ms다.
 - RDB로 돌던 인스턴스에 `--appendonly yes`만 주고 재시작하면 AOF 파일이 없어 빈 상태로 시작한다. 절차는 런북에 있다.
 - Redis 컨테이너에 CPU 한도를 1개로 걸면 AOF rewrite 중 메인 스레드가 45\~58ms 멈춘다.

@@ -42,7 +42,7 @@ README에는 전체 구성, 정상 흐름, ERD가 있다. 이 페이지는 그 �
 - **홀드:** 컨트롤러가 활성 토큰에 전화번호를 묶고(Redis), 좌석마다 Redis로 먼저 선점한 뒤, 통과한 요청만 DB 트랜잭션에서 조건부 UPDATE로 확정한다.
 - **결제:** PG를 부르기 전에 결제를 PENDING으로 선점하고, PG 호출은 트랜잭션 밖에서 한다. 승인되면 한 트랜잭션에서 예약 PAID, 예매번호, 좌석 SOLD, 결제 SUCCESS, Outbox 기록을 함께 처리한다.
 - **취소:** 취소 트랜잭션이 끝난 뒤 트랜잭션 밖에서 환불한다.
-- 트랜잭션 밖에서 PG와 Redis를 부르는 이유는 DB 연결을 쥐고 외부 호출을 기다리지 않기 위해서다([사례 1](Troubleshooting#사례-1-db-연결-풀-고갈)).
+- 트랜잭션 밖에서 PG와 Redis를 부르는 이유는 DB 연결을 점유한 채 외부 호출을 기다리지 않기 위해서다([사례 1](Troubleshooting#사례-1-db-연결-풀-고갈)).
 
 ## 거절 분기
 ![거절 분기](https://raw.githubusercontent.com/KTH1007/ticket-rush/main/docs/diagrams/05-rejections.png)

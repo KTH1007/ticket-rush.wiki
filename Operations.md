@@ -61,7 +61,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 | 시작 직후 `LOADING` | 503과 `Retry-After` | 50만 명 규모의 로드는 약 0.3\~0.6초 |
 | 메모리 가득 참(OOM) | 줄서기와 홀드 503, 순번 조회는 200 | 헬스는 계속 `UP`이라 헬스로는 알 수 없다. `INFO memory`로 확인한다 |
 
-Redis는 단일 노드라 응답하지 않는 동안 줄서기, 순번 조회, 홀드가 503이고, 연결이 재설정되는 경우는 500이다([설계 결정 5](Design-Decisions#5-redis는-단일-노드다)).
+Redis는 단일 노드라 응답하지 않거나 연결이 재설정되는 동안 줄서기, 순번 조회, 홀드가 503이다([설계 결정 5](Design-Decisions#5-redis는-단일-노드다)).
 
 운영 시 주의할 점:
 - 큰 키는 `DEL`이 아니라 `UNLINK`로 지운다. 50만 멤버 ZSET의 `DEL`은 약 28ms 동안 서버 전체를 멈추고 `UNLINK`는 약 0.3ms다.

@@ -8,10 +8,10 @@
 
 ## 읽는 순서
 
-1. 구조가 궁금하면 [시스템 그림](System-Diagrams), [설계 결정](Design-Decisions)
-2. 무엇이 어려웠는지 궁금하면 [트러블슈팅](Troubleshooting)
-3. 숫자가 궁금하면 [측정과 결과](Measurements)
-4. 돌려 보거나 운영하려면 [운영](Operations)
+1. 구조를 보려면 [시스템 그림](System-Diagrams), [설계 결정](Design-Decisions)
+2. 겪은 문제를 보려면 [트러블슈팅](Troubleshooting)
+3. 수치를 보려면 [측정과 결과](Measurements)
+4. 실행하거나 운영하려면 [운영](Operations)
 
 ## 페이지
 
@@ -29,7 +29,7 @@
 |---|---|
 | README | 요약, 구현 범위, 실행 방법 |
 | `docs/` | 사실과 수치의 기준(`slo.md`, `capacity.md`, `slow-requests.md`, `e2e/`, `runbook/`) |
-| 위키 | 이야기: 왜 그렇게 정했는지, 어떻게 찾고 고쳤는지, 그림 |
+| 위키 | 설계 이유, 문제를 찾고 고친 과정, 그림 |
 
 위키와 `docs/`의 수치가 다르면 `docs/`가 기준이다.
 

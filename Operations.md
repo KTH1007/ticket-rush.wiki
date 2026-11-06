@@ -13,7 +13,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 ```
 
 - **Flyway는 전용 컨테이너가 실행한다.** 앱은 `flyway.enabled: false`다. 앱 2대가 동시에 기동해도 같은 스키마에 마이그레이션이 겹치지 않게 하려는 것이다. 그래서 앱 jar만 빈 DB에 띄우면 `Schema validation: missing table`로 기동에 실패한다(마이그레이션이 아직 실행되지 않았다는 뜻이다).
-- PG 구현은 `ticket-rush.payment.gateway`(`fake` 또는 `toss`)로 명시한다. 값이 없으면 기동이 실패해, 설정을 빠뜨린 배포가 오류 없이 가짜 PG로 기동되지 않는다. 가짜 PG는 local, docker, test 프로필에서만 켜진다.
+- PG 구현은 `ticket-rush.payment.gateway`(`fake` 또는 `toss`)로 명시한다. 값이 없으면 기동이 실패한다. 설정이 빠진 배포가 가짜 PG로 기동되는 일을 막기 위해서다. 가짜 PG는 local, docker, test 프로필에서만 켜진다.
 - 부하 측정 중에는 observability만 켠다. UI가 CPU를 나눠 쓰면 측정이 왜곡된다.
 
 ## 스케줄러
@@ -49,7 +49,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 |---|---|
 | `docs/runbook/payment-gateway-switch.md` | 가짜 PG와 Toss를 전환할 때. 결제가 남은 채로 바꾸면 안 되는 이유와 확인 SQL이 있다 |
 | `docs/runbook/payment-refund-manual-handling.md` | 환불 시도를 소진했거나 환불이 필요한 건을 사람이 처리할 때 |
-| `docs/runbook/redis-failure-handling.md` | Redis 재시작, 메모리 가득 참, `QUEUE_FULL`, 큰 키 삭제, 지연 튐 |
+| `docs/runbook/redis-failure-handling.md` | Redis 재시작, 메모리 가득 참, `QUEUE_FULL`, 큰 키 삭제, 지연 증가 |
 
 ### Redis 장애 요약
 
@@ -59,7 +59,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 | 컨테이너 재생성 | 남는다 | 이름 있는 볼륨에 AOF가 있다 |
 | 볼륨 삭제 | 사라진다 | 사용자는 다시 줄을 선다. 이중 판매는 없다(DB가 판정) |
 | 시작 직후 `LOADING` | 503과 `Retry-After` | 50만 명 규모의 로드는 약 0.3\~0.6초 |
-| 메모리 가득 참(OOM) | 줄서기와 홀드 503, 순번 조회는 200 | 헬스는 계속 `UP`이라 헬스로는 알 수 없다. `INFO memory`를 본다 |
+| 메모리 가득 참(OOM) | 줄서기와 홀드 503, 순번 조회는 200 | 헬스는 계속 `UP`이라 헬스로는 알 수 없다. `INFO memory`로 확인한다 |
 
 Redis는 단일 노드라 내려가 있는 동안 줄서기, 순번 조회, 홀드가 503이다([설계 결정 5](Design-Decisions#5-redis는-단일-노드다)).
 

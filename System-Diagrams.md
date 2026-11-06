@@ -17,7 +17,7 @@ README에는 전체 구성, 정상 흐름, ERD가 있다. 이 페이지는 그 �
 ## 전체 구성과 호출 관계
 ![전체 구성과 호출 관계](https://raw.githubusercontent.com/KTH1007/ticket-rush/main/docs/diagrams/01-system-overview.png)
 
-클라이언트는 nginx를 거쳐 앱 서버(2대)로 간다. 앱은 PostgreSQL, Redis, PG(가짜 또는 Toss)를 호출하고, Prometheus가 앱을 수집하고 Grafana가 Prometheus를 본다. Flyway는 전용 컨테이너가 마이그레이션을 실행한다(앱은 `flyway.enabled: false`).
+클라이언트는 nginx를 거쳐 앱 서버(2대)로 간다. 앱은 PostgreSQL, Redis, PG(가짜 또는 Toss)를 호출하고, Prometheus가 앱을 수집하고 Grafana가 Prometheus의 지표를 조회한다. Flyway는 전용 컨테이너가 마이그레이션을 실행한다(앱은 `flyway.enabled: false`).
 - Redis는 `127.0.0.1`에만 열려 있어 클라이언트가 직접 붙지 못한다.
 - Prometheus는 Docker 내부에서 앱을 직접 수집하고, 외부 클라이언트에는 `/actuator/`가 공개되지 않는다(nginx가 404).
 

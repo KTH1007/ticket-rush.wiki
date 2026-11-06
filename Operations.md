@@ -77,7 +77,7 @@ Redis는 단일 노드라 내려가 있는 동안 줄서기, 순번 조회, 홀�
 | `TEMPORARILY_UNAVAILABLE` | 앱 | Redis 일시 장애나 DB 연결 풀 고갈. 실패로 센다 |
 | `PAYMENT_GATEWAY_UNAVAILABLE` | 앱 | 결제사 장애 |
 
-모두 `Retry-After`를 준다. 앱이 거절할 때는 5\~10초 무작위, nginx가 거절할 때는 3, 5, 7, 10초 중 하나다.
+`Retry-After` 값은 낸 곳마다 다르다. nginx의 `SERVER_BUSY`는 3, 5, 7, 10초 중 하나이고, 앱의 `QUEUE_FULL`과 `TEMPORARILY_UNAVAILABLE`은 5\~10초 무작위다. `PAYMENT_GATEWAY_UNAVAILABLE`은 결제 승인 응답에서 `stale-claim-timeout`(10초)을 준다.
 
 ## 관측
 

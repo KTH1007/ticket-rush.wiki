@@ -13,7 +13,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 ```
 
 - **Flyway는 전용 컨테이너가 실행한다.** 앱은 `flyway.enabled: false`다. 앱 2대가 동시에 기동해도 같은 스키마에 마이그레이션이 겹치지 않게 하려는 것이다. 그래서 앱 jar만 빈 DB에 띄우면 `Schema validation: missing table`로 기동에 실패한다(마이그레이션 문제로 오해하기 쉽다).
-- PG 구현은 `ticket-rush.payment.gateway`(`fake` 또는 `toss`)로 명시한다. 값이 없으면 기동이 실패해, 설정을 빠뜨린 배포가 조용히 가짜 PG로 뜨지 않는다. 가짜 PG는 local, docker, test 프로필에서만 켜진다.
+- PG 구현은 `ticket-rush.payment.gateway`(`fake` 또는 `toss`)로 명시한다. 값이 없으면 기동이 실패해, 설정을 빠뜨린 배포가 오류 없이 가짜 PG로 기동되지 않는다. 가짜 PG는 local, docker, test 프로필에서만 켜진다.
 - 부하 측정 중에는 observability만 켠다. UI가 CPU를 나눠 쓰면 측정이 왜곡된다.
 
 ## 스케줄러

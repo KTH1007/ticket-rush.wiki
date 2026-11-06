@@ -58,7 +58,7 @@ docker compose -f docker-compose.yml -f docker-compose.app.yml up -d --build   #
 | 프로세스 재시작 | 남는다 | AOF `everysec`라 마지막 약 1초는 유실될 수 있다 |
 | 컨테이너 재생성 | 남는다 | 이름 있는 볼륨에 AOF가 있다 |
 | 볼륨 삭제 | 사라진다 | 사용자는 다시 줄을 선다. 이중 판매는 없다(DB가 판정) |
-| 시작 직후 `LOADING` | 503과 `Retry-After` | 50만 명 규모의 로드는 약 0.3~0.6초 |
+| 시작 직후 `LOADING` | 503과 `Retry-After` | 50만 명 규모의 로드는 약 0.3\~0.6초 |
 | 메모리 가득 참(OOM) | 줄서기와 홀드 503, 순번 조회는 200 | 헬스는 계속 `UP`이라 헬스로는 알 수 없다. `INFO memory`를 본다 |
 
 Redis는 단일 노드라 내려가 있는 동안 줄서기, 순번 조회, 홀드가 503이다([설계 결정 5](Design-Decisions#5-redis는-단일-노드다)).
@@ -66,18 +66,18 @@ Redis는 단일 노드라 내려가 있는 동안 줄서기, 순번 조회, 홀�
 운영하며 알아 둘 것:
 - 큰 키는 `DEL`이 아니라 `UNLINK`로 지운다. 50만 멤버 ZSET의 `DEL`은 약 28ms 동안 서버 전체를 멈추고 `UNLINK`는 약 0.3ms다.
 - RDB로 돌던 인스턴스에 `--appendonly yes`만 주고 재시작하면 AOF 파일이 없어 빈 상태로 시작한다. 절차는 런북에 있다.
-- Redis 컨테이너에 CPU 한도를 1개로 걸면 AOF rewrite 중 메인 스레드가 45~58ms 멈춘다.
+- Redis 컨테이너에 CPU 한도를 1개로 걸면 AOF rewrite 중 메인 스레드가 45\~58ms 멈춘다.
 
 ## 503의 종류
 
 | 코드 | 낸 곳 | 뜻 |
 |---|---|---|
 | `SERVER_BUSY` | nginx | 동시 연결 상한 초과. SLO 실패로 센다 |
-| `QUEUE_FULL` | 앱 | 대기열이 가득 참. 의도된 거절이라 SLO에서 제외하고, nginx가 1~2초 재사용한다 |
+| `QUEUE_FULL` | 앱 | 대기열이 가득 참. 의도된 거절이라 SLO에서 제외하고, nginx가 1\~2초 재사용한다 |
 | `TEMPORARILY_UNAVAILABLE` | 앱 | Redis 일시 장애나 DB 연결 풀 고갈. 실패로 센다 |
 | `PAYMENT_GATEWAY_UNAVAILABLE` | 앱 | 결제사 장애 |
 
-모두 `Retry-After`를 준다. 앱이 거절할 때는 5~10초 무작위, nginx가 거절할 때는 3, 5, 7, 10초 중 하나다.
+모두 `Retry-After`를 준다. 앱이 거절할 때는 5\~10초 무작위, nginx가 거절할 때는 3, 5, 7, 10초 중 하나다.
 
 ## 관측
 

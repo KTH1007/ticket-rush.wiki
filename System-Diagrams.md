@@ -14,8 +14,6 @@ README에는 전체 구성, 정상 흐름, ERD가 있다. 이 페이지는 그 �
 | [상태 전이](#상태-전이) | 예약, 좌석, 결제, 알림의 상태가 어떻게 바뀌는가 |
 | [ERD](#erd) | 테이블과 제약 |
 
----
-
 ## 전체 구성과 호출 관계
 ![전체 구성과 호출 관계](https://raw.githubusercontent.com/KTH1007/ticket-rush/main/docs/diagrams/01-system-overview.png)
 
